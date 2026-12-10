@@ -1,0 +1,35 @@
+body{
+    display: flex;
+    flex-direction: row;
+    padding: 0px;
+    margin: 0px;
+}
+
+aside{
+    width: 20%;
+    height: 610px;
+}
+
+aside > img{
+    width: 100%;
+    height: 610px;
+}
+
+span{
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+}
+
+span > header, span > footer, span > nav{
+    background-color: mediumpurple;
+    color: white;
+    width: 100%;
+    height: 50px;
+    text-align: center;
+    text-shadow: 4px, dimgray;
+}
+
+nav{
+    padding-top: 10px;
+}
