@@ -1,9 +1,28 @@
-const przyciskList = document.querySelectorAll(".lihihihi-button");
+const dodajDoKazdegoButtona = () =>{
+    const liST = document.querySelectorAll("ul > li")
 
-przyciskList.forEach(przycisk2 => {
-    przycisk2.addEventListener("click", function () {
-        const lihihihi = przycisk2.parentElement;
-        const tekstSplitted = lihihihi.textContent.split('Wykonane');
-        lihihihi.innerHTML = "<s>"  + tekstSplitted[0] +  "</s><button class='lihihihi-button'>Wykonane</button>";
-    });
-});
+    for(let el of liST){
+        el.children[0].addEventListener("click", ()=>{
+            el.style.textDecorationLine = "line-through"
+        })
+    }
+}
+
+dodajDoKazdegoButtona();
+
+document.querySelector(".przycisk-dodaj").addEventListener("click", (e) =>{
+
+
+    const wartosc = document.querySelector('#selekt').value
+
+    if (wartosc != null && wartosc.trim().length > 0) {
+        const nowyEl = `<li> ${wartosc} <button class='lihihihi-button'>Wykonane</button></li>`
+
+        document.querySelector("ul").innerHTML += nowyEl
+    
+        const input = document.querySelector('#selekt');
+        input.value = '';
+        dodajDoKazdegoButtona();
+    }
+})
+
